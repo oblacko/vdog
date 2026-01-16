@@ -43,8 +43,14 @@ export async function callMCPTool(
   })
 
   if (result.isError) {
-    throw new Error(result.content[0]?.text || "MCP tool error")
+    const errorContent = Array.isArray(result.content) 
+      ? (result.content[0] as { text?: string })?.text 
+      : undefined
+    throw new Error(errorContent || "MCP tool error")
   }
 
-  return JSON.parse(result.content[0]?.text || "{}")
+  const content = Array.isArray(result.content) 
+    ? (result.content[0] as { text?: string })?.text 
+    : undefined
+  return JSON.parse(content || "{}")
 }

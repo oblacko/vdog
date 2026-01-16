@@ -35,13 +35,13 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 
 // Call a tool
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
-  const tool = tools[request.params.name]
+  const tool = tools[request.params.name as keyof typeof tools]
   if (!tool) {
     throw new Error(`Tool ${request.params.name} not found`)
   }
 
   try {
-    const result = await tool.handler(request.params.arguments || {})
+    const result = await (tool.handler as (args: Record<string, unknown>) => Promise<any>)(request.params.arguments || {})
     return {
       content: [
         {

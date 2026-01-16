@@ -8,8 +8,11 @@ export async function uploadImage(args: { filePath: string }) {
     const fileBuffer = await readFile(args.filePath)
     const fileName = args.filePath.split("/").pop() || "image.jpg"
 
+    // Convert Buffer to Blob for Vercel Blob
+    const blobData = new Blob([fileBuffer])
+
     // Upload to Vercel Blob
-    const blob = await put(fileName, fileBuffer, {
+    const blob = await put(fileName, blobData, {
       access: "public",
       token: process.env.BLOB_READ_WRITE_TOKEN,
     })

@@ -21,7 +21,7 @@ export default function GalleryPage() {
   const { data: videos = [], isLoading, refetch } = useVideoList("default")
   const { toast } = useToast()
 
-  const filteredVideos = videos.filter((video) => {
+  const filteredVideos = videos.filter((video: Video) => {
     if (statusFilter === "all") return true
     return video.status === statusFilter
   })

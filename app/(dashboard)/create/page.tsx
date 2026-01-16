@@ -15,8 +15,8 @@ import type { VideoStatus } from "@prisma/client"
 export default function CreatePage() {
   const [imageUrl, setImageUrl] = useState("")
   const [prompt, setPrompt] = useState("")
-  const [aspectRatio, setAspectRatio] = useState(ASPECT_RATIOS[0].value)
-  const [mode, setMode] = useState(VIDEO_MODES[0].value)
+  const [aspectRatio, setAspectRatio] = useState<string>(ASPECT_RATIOS[0].value)
+  const [mode, setMode] = useState<string>(VIDEO_MODES[0].value)
   const [selectedTask, setSelectedTask] = useState<{
     taskId: string
     taskName: string

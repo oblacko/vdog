@@ -6,10 +6,14 @@
  */
 
 import { supabaseAdmin } from "@/lib/db/supabase-client"
+import type { SupabaseClient } from "@supabase/supabase-js"
 
 if (!supabaseAdmin) {
   throw new Error('Supabase admin client not initialized. Please set SUPABASE_SERVICE_ROLE_KEY environment variable.')
 }
+
+// TypeScript assertion: after the check above, supabaseAdmin is guaranteed to be non-null
+const admin = supabaseAdmin as SupabaseClient
 
 export async function querySupabase(args: {
   table: string
@@ -19,7 +23,7 @@ export async function querySupabase(args: {
   orderBy?: { column: string; ascending?: boolean }
 }) {
   try {
-    let query = supabaseAdmin
+    let query = admin
       .from(args.table)
       .select(args.select || "*")
 
@@ -64,7 +68,7 @@ export async function insertSupabase(args: {
   data: Record<string, any>
 }) {
   try {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await admin
       .from(args.table)
       .insert(args.data)
       .select()
@@ -88,7 +92,7 @@ export async function updateSupabase(args: {
   data: Record<string, any>
 }) {
   try {
-    const { data, error } = await supabaseAdmin
+    const { data, error } = await admin
       .from(args.table)
       .update(args.data)
       .eq("id", args.id)
@@ -112,7 +116,7 @@ export async function deleteSupabase(args: {
   id: string
 }) {
   try {
-    const { error } = await supabaseAdmin
+    const { error } = await admin
       .from(args.table)
       .delete()
       .eq("id", args.id)

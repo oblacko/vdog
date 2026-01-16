@@ -84,7 +84,7 @@ export function ImageUploader({
             </Button>
             {upload.isPending && (
               <div className="mt-4">
-                <Progress value={upload.progress || 0} />
+                <Progress value={50} className="animate-pulse" />
                 <p className="text-sm text-muted-foreground mt-2">
                   Загрузка...
                 </p>
