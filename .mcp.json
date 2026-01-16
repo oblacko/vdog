@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "grok-video-server": {
+      "command": "node",
+      "args": ["./lib/mcp/server/index.js"],
+      "env": {
+        "DATABASE_URL": "${DATABASE_URL}",
+        "GROK_API_KEY": "${GROK_API_KEY}"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
